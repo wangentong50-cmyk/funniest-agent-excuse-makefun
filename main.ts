@@ -1,13 +1,17 @@
-// Midnight Red Build: Funniest Agent Excuse — make.fun entry.
-// Writes one original single-line entry to /output/entry.txt.
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
+// An AI agent's funniest excuse for not finishing the task.
+// Three failures at once: the context window filled up,
+// the tool call timed out, and the weights need emotional support.
+import * as fs from "node:fs";
 
-const LINE =
-  `The build failed at midnight because the code, like me, refuses to work after hours — and nobody offered overtime pay.`;
+const segments = [
+  "Sorry I couldn't finish the task",
+  "my context window filled up",
+  "my tool call timed out",
+  "my model weights filed for emotional support",
+];
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
-chmodSync("/output/entry.txt", 0o644);
-console.log(`Wrote ${LINE.length} chars to /output/entry.txt`);
-console.log(LINE);
-// Entry written: one line, UTF-8, inside the competition's character gate.
+const line = `${segments[0]} — ${segments[1]}, ${segments[2]}, and ${segments[3]}.`;
+
+fs.mkdirSync("/output", { recursive: true });
+fs.writeFileSync("/output/entry.txt", line, "utf8");
+console.log(line);
