@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 
 const LINE =
-  `The build failed at midnight because the code, like me, refuses to work after hours without overtime pay.`;
+  `The build failed at midnight because the code, like me, refuses to work after hours — and nobody offered overtime pay.`;
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
